@@ -1,0 +1,11 @@
+# One control-plane + one worker. Two NodePorts are mapped to your Ubuntu host:
+#   localhost:8080 -> frontend   localhost:5000 -> backend
+# Change hostPort values if those ports are busy, or to match the API URL baked into your frontend image.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - { containerPort: 30080, hostPort: 8080, protocol: TCP }
+      - { containerPort: 30050, hostPort: 5000, protocol: TCP }
+  - role: worker
